@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecanix Cloud | Acceso al Taller</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/login.css">
+    <style>
+        .auth-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .switch-tab {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 0.55rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .switch-tab.active {
+            background: #06b6d4;
+            color: #041822;
+        }
+        .form-panel select {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            background: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 10px;
+            color: #f8fafc;
+            font-size: 0.92rem;
+        }
+        .info-note {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-wrapper">
+        <section class="brand-panel">
+            <div class="brand-header">
+                <div class="logo-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-name">Mecanix <span class="accent">Cloud</span></span>
+                    <span class="brand-tag">GESTIÓN AUTOMOTRIZ</span>
+                </div>
+            </div>
+
+            <div class="brand-content">
+                <h1>Gestión clara y ordenada para tu taller mecánico.</h1>
+                <p>
+                    Administra citas, órdenes de trabajo, repuestos, comprobantes y el seguimiento del vehículo de cada cliente desde un solo lugar.
+                </p>
+            </div>
+
+            <footer class="brand-footer">
+                <span>Mecanix Cloud · Atención y Control de Taller</span>
+            </footer>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-container">
+                <div class="mobile-logo">
+                    <span class="brand-name">Mecanix <span class="accent">Cloud</span></span>
+                </div>
+
+                <div class="auth-switch">
+                    <button type="button" class="switch-tab active" id="tabLogin">Iniciar Sesión</button>
+                    <button type="button" class="switch-tab" id="tabRegistro">Solicitar Cuenta</button>
+                </div>
+
+                <div id="alertBox" class="alert-box hidden" role="alert">
+                    <span id="alertMessage"></span>
+                </div>
+
+                <!-- FORMULARIO LOGIN -->
+                <form id="loginForm" novalidate>
+                    <div class="form-header">
+                        <h2>Iniciar Sesión</h2>
+                        <p>Ingresa tu correo y contraseña para acceder</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Correo electrónico</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="correo@empresa.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <small class="field-error" id="emailError"></small>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="password">Contraseña</label>
+                        </div>
+                        <div class="input-wrapper password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="••••••••"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" id="togglePassword" class="btn-icon" aria-label="Mostrar contraseña">
+                                👁️
+                            </button>
+                        </div>
+                        <small class="field-error" id="passwordError"></small>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" checked>
+                            <span>Mantener sesión iniciada</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-primary">
+                        <span id="btnText">Iniciar Sesión</span>
+                        <span id="btnSpinner" class="spinner hidden"></span>
+                    </button>
+                </form>
+
+                <!-- FORMULARIO REGISTRO DE CUENTA (PENDIENTE DE APROBACIÓN POR ADMIN) -->
+                <form id="registroForm" class="hidden" novalidate>
+                    <div class="form-header">
+                        <h2>Solicitar Cuenta</h2>
+                        <p>La cuenta quedará pendiente hasta ser aprobada por uno de los dos administradores</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regNombre">Nombre completo</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="regNombre" name="regNombre" placeholder="Tu nombre completo" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regEmail">Correo electrónico</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="regEmail" name="regEmail" placeholder="correo@empresa.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regRol">Tipo de cuenta solicitada</label>
+                        <select id="regRol" name="regRol">
+                            <option value="CLIENTE">Cliente</option>
+                            <option value="RECEPCIONISTA">Recepción</option>
+                            <option value="MECANICO">Mecánico</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regPassword">Contraseña</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="regPassword" name="regPassword" placeholder="Mínimo 6 caracteres" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="regSubmitBtn" class="btn-primary">
+                        <span id="regBtnText">Enviar Solicitud</span>
+                    </button>
+
+                    <p class="info-note">
+                        Al enviar tu solicitud, uno de los dos administradores revisará y activará tu acceso.
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
